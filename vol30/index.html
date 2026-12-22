@@ -156,46 +156,6 @@ a:focus-visible,
   z-index: 10;
 }
 
-/* 행사 포스터 팝업 */
-.popup-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.65);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-  padding: 20px;
-  box-sizing: border-box;
-}
-
-.popup-box {
-  width: 100%;
-  max-width: 500px;
-  max-height: 95vh;
-  overflow-y: auto;
-  text-align: center;
-}
-
-.popup-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-}
-
-.popup-exit {
-  margin-top: 15px;
-  padding: 12px 30px;
-  background: #03c75a;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
 @media (max-width: 600px) {
   h1 {
     font-size: 23px;
@@ -579,7 +539,7 @@ a:focus-visible,
 
   <div style="margin-top:20px;">
     <img
-      src="https://visitor-badge.laobi.icu/badge?page_id=wooridjcil.vol29"
+      src="https://visitor-badge.laobi.icu/badge?page_id=wooridjcil.vol30"
       alt="조회수">
   </div>
 
@@ -667,13 +627,6 @@ function getAudioPath(index) {
 }
 
 function getAudioPaths(index) {
-  if (index === 5) {
-    return [
-      "audio/card6-1.mp3",
-      "audio/card6-2.mp3"
-    ];
-  }
-
   return [getAudioPath(index)];
 }
 
@@ -851,110 +804,5 @@ showSlide(0);
 updateAutoPlayButtonState(false);
 </script>
 
-<!-- 행사 포스터 팝업 -->
-<div id="popup"
-     class="popup-overlay"
-     role="dialog"
-     aria-modal="true"
-     aria-label="행사 홍보 안내">
-
-  <div class="popup-box">
-
-    <img src="images/popup.png"
-         alt="오감밴드 홍보 포스터. 클릭하면 방송 시청창이 열립니다."
-         class="popup-image"
-         onclick="openLive()"
-         style="cursor:pointer;">
-
-    <button type="button"
-            class="popup-exit"
-            onclick="openLive()">
-      영상보기
-    </button>
-
-    <button type="button"
-            class="popup-exit"
-            onclick="closePopup()"
-            style="background:#6c757d;">
-      팝업 나가기
-    </button>
-
-  </div>
-</div>
-
-<!-- 유튜브 라이브 영상창 -->
-<div id="liveModal"
-     class="popup-overlay"
-     style="display:none; z-index:10000;"
-     role="dialog"
-     aria-modal="true"
-     aria-label="유튜브 라이브 시청">
-
-  <div class="popup-box"
-       style="max-width:850px; background:white;
-              border-radius:15px; padding:16px;
-              box-sizing:border-box;">
-
-    <h2>우리동작 유튜브 라이브</h2>
-
-    <div style="width:100%; aspect-ratio:16/9;">
-      <iframe
-        id="livePlayer"
-        title="우리동작 유튜브 라이브"
-        style="width:100%; height:100%; border:0;"
-        allow="encrypted-media; picture-in-picture; fullscreen"
-        allowfullscreen>
-      </iframe>
-    </div>
-
-    <button type="button"
-            class="popup-exit"
-            onclick="closeLive()">
-      영상 닫기
-    </button>
-
-  </div>
-</div>
-
-<script>
-const liveVideoId = "0_MEuH26WoE";
-
-function closePopup() {
-  document.getElementById("popup").style.display = "none";
-}
-
-function openLive() {
-  if (liveVideoId === "여기에_영상ID_입력") {
-    alert("유튜브 라이브 주소가 아직 설정되지 않았습니다.");
-    return;
-  }
-
-  stopAutoPlay();
-  closePopup();
-
-  document.getElementById("livePlayer").src =
-    "https://www.youtube.com/embed/" +
-    encodeURIComponent(liveVideoId) +
-    "?autoplay=0";
-
-  document.getElementById("liveModal").style.display = "flex";
-  document.querySelector("#liveModal button").focus();
-}
-
-function closeLive() {
-  document.getElementById("liveModal").style.display = "none";
-  document.getElementById("livePlayer").src = "";
-  document.getElementById("autoplayBtn").focus();
-}
-
-document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape" &&
-      document.getElementById("liveModal").style.display === "flex") {
-    closeLive();
-  }
-});
-</script>
-
 </body>
 </html>
-
