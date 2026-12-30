@@ -841,6 +841,165 @@ function handleDotKey(event, index) {
 showSlide(0);
 updateAutoPlayButtonState(false);
 </script>
+<style>
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  padding: 15px;
+  box-sizing: border-box;
+}
 
+.popup-overlay[hidden] {
+  display: none;
+}
+
+.popup-box {
+  width: 100%;
+  max-width: 450px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.popup-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
+}
+
+.popup-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  font-size: 14px;
+  color: #333;
+}
+
+.popup-footer label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.popup-close {
+  background: #444;
+  color: white;
+  padding: 8px 14px;
+  font-size: 14px;
+  border-radius: 6px;
+}
+
+body.popup-open {
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .popup-box {
+    max-width: 340px;
+  }
+}
+</style>
+
+<script>
+const bannerPopup =
+  document.getElementById("bannerPopup");
+
+const popupCloseBtn =
+  document.getElementById("popupCloseBtn");
+
+const hidePopupToday =
+  document.getElementById("hidePopupToday");
+
+const mainWrap =
+  document.querySelector(".wrap");
+
+const popupStorageKey = "vol30_newyear2027";
+
+function getTodayDate() {
+  const now = new Date();
+
+  return [
+    now.getFullYear(),
+    now.getMonth() + 1,
+    now.getDate()
+  ].join("-");
+}
+
+function openBannerPopup() {
+  bannerPopup.hidden = false;
+  document.body.classList.add("popup-open");
+
+  mainWrap.setAttribute("inert", "");
+  popupCloseBtn.focus();
+  mainWrap.setAttribute("aria-hidden", "true");
+}
+
+function closeBannerPopup() {
+  if (hidePopupToday.checked) {
+    try {
+      localStorage.setItem(
+        popupStorageKey,
+        getTodayDate()
+      );
+    } catch (error) {}
+  }
+
+  bannerPopup.hidden = true;
+  document.body.classList.remove("popup-open");
+
+  mainWrap.removeAttribute("inert");
+  mainWrap.removeAttribute("aria-hidden");
+
+  mainWrap.querySelector("a").focus();
+}
+
+document.addEventListener("keydown", function(event) {
+  if (bannerPopup.hidden) return;
+
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeBannerPopup();
+  }
+
+  if (event.key === "Tab") {
+    if (
+      event.shiftKey &&
+      document.activeElement === hidePopupToday
+    ) {
+      event.preventDefault();
+      popupCloseBtn.focus();
+    } else if (
+      !event.shiftKey &&
+      document.activeElement === popupCloseBtn
+    ) {
+      event.preventDefault();
+      hidePopupToday.focus();
+    }
+  }
+});
+
+let savedPopupDate = null;
+
+try {
+  savedPopupDate =
+    localStorage.getItem(popupStorageKey);
+} catch (error) {}
+
+if (savedPopupDate !== getTodayDate()) {
+  openBannerPopup();
+}
+</script>
 </body>
 </html>
