@@ -181,6 +181,44 @@ a:focus-visible,
 </head>
 
 <body>
+  <!-- 새해 연하장 배너 팝업 -->
+<div id="bannerPopup"
+     class="popup-overlay"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="popupTitle"
+     hidden>
+
+  <div class="popup-box">
+
+    <h2 id="popupTitle" class="sr-only">
+      2027년 새해 인사
+    </h2>
+
+    <img src="images/popup.png"
+         alt="2027년 새해 복 많이 받으세요. 우리동작장애인자립생활센터"
+         class="popup-image">
+
+    <div class="popup-footer">
+
+      <label>
+        <input type="checkbox" id="hidePopupToday">
+        오늘 하루 보지 않기
+      </label>
+
+      <button type="button"
+              id="popupCloseBtn"
+              class="popup-close"
+              onclick="closeBannerPopup()"
+              aria-label="배너 팝업 닫기">
+        닫기 ×
+      </button>
+
+    </div>
+
+  </div>
+</div>
+<!-- 배너 팝업 끝 -->
 <div class="wrap">
 
   <center>
